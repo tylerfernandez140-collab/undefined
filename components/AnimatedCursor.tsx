@@ -1,40 +1,57 @@
-'use client';
+"use client";
 
-import dynamic from 'next/dynamic';
+import React, { useState, useEffect } from 'react';
 
-const AnimatedCursor = dynamic(() => import('react-animated-cursor'), { ssr: false });
+const AnimatedCursorComponent = () => {
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [hidden, setHidden] = useState(false);
 
-export default function AnimatedCursorComponent() {
+  useEffect(() => {
+    const addEventListeners = () => {
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseenter", onMouseEnter);
+      document.addEventListener("mouseleave", onMouseLeave);
+    };
+
+    const removeEventListeners = () => {
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseenter", onMouseEnter);
+      document.removeEventListener("mouseleave", onMouseLeave);
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      setPosition({ x: e.clientX, y: e.clientY });
+    };
+
+    const onMouseLeave = () => {
+      setHidden(true);
+    };
+
+    const onMouseEnter = () => {
+      setHidden(false);
+    };
+
+    addEventListeners();
+    return () => removeEventListeners();
+  }, []);
+
   return (
-    <AnimatedCursor
-      innerSize={8}
-      outerSize={35}
-      color="255, 160, 0" // A vibrant orange for the outer cursor
-      innerScale={1}
-      outerScale={3} // Increased outerScale for a more prominent trail
-      trailingSpeed={15} // Increased trailing speed for a smoother and longer trail
-      outerAlpha={0.6} // Increased outerAlpha for better visibility of the trail
-      outerStyle={{
-        border: '2px solid var(--cursor-color)', // Thicker border for the trail
-        mixBlendMode: 'difference', // A blend mode to make it stand out
+    <div
+      className={`fixed z-[9999] pointer-events-none transition-opacity duration-300 ease-out ${
+        hidden ? 'opacity-0' : 'opacity-100'
+      }`}
+      style={{
+        left: `${position.x}px`,
+        top: `${position.y}px`,
+        transform: 'translate(-50%, -50%)',
       }}
-      innerStyle={{
-        backgroundColor: 'var(--cursor-color)',
-      }}
-      clickables={[
-        'a',
-        'input[type="text"]',
-        'input[type="email"]',
-        'input[type="number"]',
-        'input[type="submit"]',
-        'input[type="image"]',
-        'label[for]',
-        'select',
-        'textarea',
-        'button',
-        '.link',
-        '.clickable' // A generic class for other interactive elements
-      ]}
-    />
+    >
+      {/* Inner cursor dot */}
+      <div className="w-2 h-2 bg-primary rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+      {/* Outer cursor circle */}
+      <div className="w-8 h-8 border-2 border-primary rounded-full absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-50"></div>
+    </div>
   );
-}
+};
+
+export default AnimatedCursorComponent;

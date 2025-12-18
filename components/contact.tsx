@@ -157,7 +157,7 @@ export function Contact() {
               </div>
             </Card>
 
-            <div className="col-span-2">
+            <div className="col-span-2 lg:col-span-4">
               <Card className="p-6 bg-primary/5 border-primary/20 w-full mx-auto">
                 <p className="text-sm text-muted-foreground leading-relaxed text-center">
                   <span className="text-foreground font-semibold">Response Time:</span> We typically respond within 24

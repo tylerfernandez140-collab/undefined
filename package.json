@@ -68,6 +68,7 @@
     "@tailwindcss/postcss": "^4.1.18",
     "@types/node": "^22",
     "@types/react": "^19",
+    "@types/react-animated-cursor": "^2.11.4",
     "@types/react-dom": "^19",
     "eslint": "^9.39.2",
     "eslint-import-resolver-typescript": "^4.4.4",
